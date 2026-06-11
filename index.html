@@ -1,1078 +1,592 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Arunika Craft — Karya Tangan yang Dibuat dengan Sabar</title>
-<meta name="description" content="Arunika Craft menghadirkan produk kerajinan tangan premium pilihan, dibuat oleh pengrajin lokal Indonesia dengan hati dan ketelitian.">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arunika Craft | High-End Artisan Goods</title>
 
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Cormorant Garamond (Serif/Editorial) & Montserrat (Sans/Clean) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500&display=swap"
+        rel="stylesheet">
 
-<script>
-tailwind.config = {
-  theme: {
-    extend: {
-      colors: {
-        ivory:   '#FAF5EC',
-        cream:   '#F2EADD',
-        sand:    '#E8DCC8',
-        terra:   '#C45D33',
-        'terra-deep': '#9C3F1D',
-        amber:   '#B8712D',
-        bark:    '#5C4033',
-        charcoal:'#2B2622',
-        warmgray:'#8B7E74',
-        faded:   '#B8AD9F'
-      },
-      fontFamily: {
-        serif: ['Fraunces', 'serif'],
-        sans:  ['Inter', 'sans-serif']
-      }
-    }
-  }
-}
-</script>
+    <!-- AOS Animation CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-<style>
-  html { scroll-behavior: smooth; scroll-padding-top: 90px; }
-  body {
-    font-family: 'Inter', sans-serif;
-    background: #FAF5EC;
-    color: #2B2622;
-    -webkit-font-smoothing: antialiased;
-    font-feature-settings: "ss01", "cv11";
-  }
-  .font-serif {
-    font-family: 'Fraunces', serif;
-    font-optical-sizing: auto;
-    font-variation-settings: "SOFT" 30, "WONK" 0;
-  }
-  .italic-serif { font-family: 'Fraunces', serif; font-style: italic; font-variation-settings: "SOFT" 50; }
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#EBE7E0', // Warmer, more premium stone
+                        ink: '#0F0F0F',  // Deeper rich black
+                        rust: '#8A3A23', // Refined terracotta
+                        taupe: '#9E978E' // Cooler taupe for contrast
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Montserrat', 'sans-serif']
+                    },
+                    fontSize: {
+                        '10xl': '9rem',
+                        '11xl': '11rem',
+                        '12xl': '13rem',
+                    },
+                    letterSpacing: {
+                        'widest-xl': '0.3em',
+                    }
+                }
+            }
+        }
+    </script>
 
-  ::selection { background: #C45D33; color: #FAF5EC; }
+    <style>
+        body {
+            background-color: #F4F2EC;
+            color: #1A1A1A;
+            overflow-x: hidden;
+        }
 
-  ::-webkit-scrollbar { width: 10px; }
-  ::-webkit-scrollbar-track { background: #FAF5EC; }
-  ::-webkit-scrollbar-thumb { background: #C45D33; border-radius: 5px; border: 2px solid #FAF5EC; }
+        /* Editorial Image Filter - menyatukan tone gambar Unsplash */
+        .editorial-img {
+            filter: sepia(10%) contrast(110%) saturate(70%);
+            transition: all 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+        }
 
-  .hover-lift { transition: transform .6s cubic-bezier(.2,.8,.2,1), box-shadow .6s; }
-  .hover-lift:hover { transform: translateY(-6px); box-shadow: 0 30px 60px -30px rgba(92,64,51,.3); }
+        .group:hover .editorial-img {
+            filter: sepia(0%) contrast(100%) saturate(100%);
+            transform: scale(1.03);
+        }
 
-  .underline-link { position: relative; display: inline-block; }
-  .underline-link::after {
-    content: '';
-    position: absolute; left: 0; bottom: -3px;
-    width: 100%; height: 1px;
-    background: currentColor;
-    transform: scaleX(0); transform-origin: right;
-    transition: transform .5s cubic-bezier(.2,.8,.2,1);
-  }
-  .underline-link:hover::after { transform: scaleX(1); transform-origin: left; }
+        /* Hide Scrollbar but keep functionality */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
 
-  .tag-pill {
-    display: inline-block;
-    font-size: .65rem;
-    letter-spacing: .2em;
-    text-transform: uppercase;
-    padding: .4rem .9rem;
-    border: 1px solid currentColor;
-    border-radius: 999px;
-    font-weight: 500;
-  }
+        ::-webkit-scrollbar-track {
+            background: #F4F2EC;
+        }
 
-  .paper-bg {
-    background-color: #FAF5EC;
-    background-image: radial-gradient(circle at 1px 1px, rgba(92,64,51,.05) 1px, transparent 0);
-    background-size: 28px 28px;
-  }
+        ::-webkit-scrollbar-thumb {
+            background: #A9A39A;
+        }
 
-  .hairline { border-color: rgba(92,64,51,.18); }
+        /* Fine lines for editorial grid */
+        .grid-line-bottom {
+            border-bottom: 1px solid rgba(26, 26, 26, 0.15);
+        }
 
-  .editorial-num {
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-weight: 300;
-    letter-spacing: -.02em;
-  }
+        .grid-line-top {
+            border-top: 1px solid rgba(26, 26, 26, 0.15);
+        }
 
-  .marquee-row {
-    border-top: 1px solid rgba(92,64,51,.18);
-    border-bottom: 1px solid rgba(92,64,51,.18);
-  }
+        .grid-line-right {
+            border-right: 1px solid rgba(26, 26, 26, 0.15);
+        }
 
-  .img-frame {
-    position: relative;
-    overflow: hidden;
-  }
-  .img-frame img {
-    transition: transform 1.2s cubic-bezier(.2,.8,.2,1);
-    width: 100%; height: 100%; object-fit: cover;
-  }
-  .img-frame:hover img { transform: scale(1.05); }
+        .grid-line-left {
+            border-left: 1px solid rgba(26, 26, 26, 0.15);
+        }
 
-  .btn-primary {
-    background: #2B2622;
-    color: #FAF5EC;
-    transition: all .4s ease;
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary:hover { background: #C45D33; }
+        /* Custom Selection */
+        ::selection {
+            background-color: #8F3D24;
+            color: #F4F2EC;
+        }
 
-  .btn-outline {
-    border: 1px solid #2B2622;
-    color: #2B2622;
-    transition: all .4s ease;
-  }
-  .btn-outline:hover { background: #2B2622; color: #FAF5EC; }
+        /* Marquee Animation */
+        .marquee-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
 
-  /* Subtle grain overlay on hero */
-  .grain::after {
-    content: '';
-    position: absolute; inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity: .06;
-    pointer-events: none;
-    mix-blend-mode: multiply;
-  }
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
 
-  /* Mobile nav */
-  .nav-link { font-size: .85rem; letter-spacing: .02em; }
-
-  @media (max-width: 768px) {
-    .hero-headline { font-size: clamp(2.2rem, 10vw, 3.5rem); }
-  }
-
-  .feature-icon {
-    width: 44px; height: 44px;
-    display: flex; align-items: center; justify-content: center;
-    border-radius: 50%;
-    background: #F2EADD;
-    color: #9C3F1D;
-  }
-
-  .testi-quote::before {
-    content: '“';
-    font-family: 'Fraunces', serif;
-    font-style: italic;
-    font-size: 6rem;
-    line-height: .5;
-    color: #C45D33;
-    opacity: .3;
-    position: absolute;
-    top: 1.5rem; left: 0;
-  }
-
-  /* Masonry gallery */
-  .gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    grid-auto-rows: 120px;
-    gap: 1rem;
-  }
-  @media (max-width: 768px) {
-    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
-    .gallery-grid > * { grid-column: span 1 !important; grid-row: span 2 !important; }
-  }
-
-  .nav-open #mobileMenu { display: flex; }
-</style>
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+    </style>
 </head>
 
-<body class="font-sans overflow-x-hidden">
+<body class="font-sans antialiased">
 
-<!-- ============ NAVIGATION ============ -->
-<nav class="fixed top-0 left-0 right-0 z-50 bg-ivory/85 backdrop-blur-md border-b hairline">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 flex items-center justify-between h-[78px]">
+    <!-- Minimalist Header -->
+    <header id="navbar"
+        class="fixed w-full top-0 z-50 mix-blend-difference text-base px-6 py-6 transition-all duration-500 pointer-events-none">
+        <div class="flex justify-between items-center w-full">
+            <!-- Desktop Left Links -->
+            <div class="pointer-events-auto w-1/3 hidden md:flex gap-8">
+                <a href="#tentang" class="text-xs tracking-[0.2em] uppercase hover:opacity-50 transition-opacity">Tentang</a>
+                <a href="#koleksi" class="text-xs tracking-[0.2em] uppercase hover:opacity-50 transition-opacity">Koleksi</a>
+            </div>
+            
+            <!-- Mobile Hamburger -->
+            <div class="pointer-events-auto w-1/3 md:hidden flex justify-start">
+                <button id="menu-btn" class="flex flex-col justify-center items-start gap-1.5 focus:outline-none hover:opacity-50 transition-opacity h-8 w-8">
+                    <span class="hamburger-line w-6 h-[2px] bg-base block transition-colors duration-300"></span>
+                    <span class="hamburger-line w-4 h-[2px] bg-base block transition-colors duration-300"></span>
+                </button>
+            </div>
 
-    <a href="#home" class="flex items-center gap-2 group">
-      <span class="w-9 h-9 rounded-full bg-charcoal flex items-center justify-center text-ivory font-serif italic text-lg">A</span>
-      <div class="leading-tight">
-        <div class="font-serif text-[1.1rem] tracking-tight">Arunika Craft</div>
-        <div class="text-[.6rem] uppercase tracking-[.25em] text-warmgray">Est. 2019 · Indonesia</div>
-      </div>
-    </a>
+            <!-- Logo -->
+            <div class="pointer-events-auto w-1/3 text-center">
+                <a href="#" class="font-serif text-3xl md:text-4xl tracking-widest uppercase">Arunika</a>
+            </div>
 
-    <ul class="hidden lg:flex items-center gap-10 text-charcoal">
-      <li><a href="#koleksi" class="nav-link underline-link">Koleksi</a></li>
-      <li><a href="#cerita" class="nav-link underline-link">Cerita Kami</a></li>
-      <li><a href="#kualitas" class="nav-link underline-link">Kualitas</a></li>
-      <li><a href="#galeri" class="nav-link underline-link">Galeri</a></li>
-      <li><a href="#testimoni" class="nav-link underline-link">Kata Mereka</a></li>
-    </ul>
+            <!-- Right Links -->
+            <div class="pointer-events-auto w-1/3 text-right">
+                <a href="#pesan" class="text-xs tracking-[0.2em] uppercase hover:opacity-50 transition-opacity">Pesan</a>
+            </div>
+        </div>
+    </header>
 
-    <div class="hidden lg:flex items-center gap-4">
-      <a href="#pesan" class="btn-primary px-6 py-3 rounded-full text-sm font-medium inline-flex items-center gap-2">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-        Pesan Sekarang
-      </a>
+    <!-- Mobile Menu Drawer Backdrop -->
+    <div id="menu-backdrop" class="fixed inset-0 bg-ink/30 backdrop-blur-sm z-40 opacity-0 pointer-events-none transition-opacity duration-500"></div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="fixed top-0 right-0 h-full w-[80%] max-w-sm bg-base z-50 transform translate-x-full transition-transform duration-500 ease-out flex flex-col justify-center px-8 shadow-2xl text-ink">
+        <button id="close-btn" class="absolute top-6 right-6 flex flex-col justify-center items-center w-8 h-8 focus:outline-none hover:opacity-50 transition-opacity">
+            <span class="w-6 h-[1px] bg-ink block transform rotate-45 translate-y-[1px]"></span>
+            <span class="w-6 h-[1px] bg-ink block transform -rotate-45 -translate-y-[0px]"></span>
+        </button>
+        <nav class="flex flex-col gap-8">
+            <span class="text-[10px] tracking-widest-xl uppercase text-rust font-bold mb-2">Navigasi</span>
+            <a href="#tentang" class="mobile-link font-serif text-3xl hover:italic transition-all">Tentang</a>
+            <div class="w-full h-[1px] bg-ink/10"></div>
+            <a href="#koleksi" class="mobile-link font-serif text-3xl hover:italic transition-all">Koleksi</a>
+            <div class="w-full h-[1px] bg-ink/10"></div>
+            <a href="#pesan" class="mobile-link font-serif text-3xl hover:italic transition-all">Pesan</a>
+        </nav>
     </div>
 
-    <button id="menuToggle" class="lg:hidden w-10 h-10 flex flex-col justify-center items-center gap-1.5">
-      <span class="w-6 h-[1.5px] bg-charcoal"></span>
-      <span class="w-6 h-[1.5px] bg-charcoal"></span>
-    </button>
-  </div>
+    <!-- Editorial Hero Section -->
+    <section class="relative min-h-[120vh] w-full flex flex-col justify-center items-center pt-24 px-6 md:px-12">
 
-  <!-- Mobile Menu -->
-  <div id="mobileMenu" class="hidden lg:hidden flex-col bg-ivory border-t hairline px-6 py-6">
-    <a href="#koleksi" class="block py-3 border-b hairline">Koleksi</a>
-    <a href="#cerita" class="block py-3 border-b hairline">Cerita Kami</a>
-    <a href="#kualitas" class="block py-3 border-b hairline">Kualitas</a>
-    <a href="#galeri" class="block py-3 border-b hairline">Galeri</a>
-    <a href="#testimoni" class="block py-3 border-b hairline">Kata Mereka</a>
-    <a href="#pesan" class="btn-primary mt-5 py-4 rounded-full text-center font-medium">Pesan Sekarang</a>
-  </div>
-</nav>
-
-<!-- ============ HERO ============ -->
-<section id="home" class="relative pt-[120px] lg:pt-[140px] pb-16 lg:pb-24 paper-bg grain overflow-hidden">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-
-    <!-- Top label -->
-    <div data-aos="fade-down" data-aos-delay="100" class="flex items-center gap-4 mb-10 lg:mb-14">
-      <span class="w-8 h-[1px] bg-terra"></span>
-      <span class="text-[.7rem] uppercase tracking-[.3em] text-terra font-medium">Koleksi Musim Kemarau · Edisi VII</span>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-end">
-
-      <!-- Left: Editorial Headline -->
-      <div class="lg:col-span-7" data-aos="fade-right" data-aos-duration="1000">
-        <h1 class="hero-headline font-serif text-charcoal leading-[1.02] tracking-[-0.02em] text-[clamp(2.5rem,6vw,5.5rem)]">
-          Setiap Karya<br>
-          Dibuat dengan<br>
-          <span class="italic-serif text-terra">Sabar.</span>
-        </h1>
-
-        <p class="mt-8 max-w-xl text-warmgray text-base lg:text-lg leading-relaxed">
-          Koleksi kerajinan tangan pilihan dari pengrajin lokal Indonesia — satu per satu dibentuk, dipahat, dan dirajut oleh tangan yang menghargai waktu.
-        </p>
-
-        <div class="mt-10 flex flex-wrap gap-3">
-          <a href="#koleksi" class="btn-primary px-7 py-4 rounded-full text-sm font-medium inline-flex items-center gap-2">
-            Lihat Koleksi
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </a>
-          <a href="#pesan" class="btn-outline px-7 py-4 rounded-full text-sm font-medium">
-            Pesan Sekarang
-          </a>
+        <!-- Massive Typography Background -->
+        <div class="absolute inset-0 flex items-center justify-center overflow-hidden pointer-events-none z-0 mt-32">
+            <h1
+                class="font-serif text-[22vw] leading-none text-ink opacity-[0.03] whitespace-nowrap select-none tracking-tighter">
+                ARUNIKA
+            </h1>
         </div>
 
-        <!-- Trust strip -->
-        <div class="mt-14 flex items-center gap-6">
-          <div class="flex -space-x-2">
-            <div class="w-9 h-9 rounded-full bg-sand border-2 border-ivory bg-cover" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop')"></div>
-            <div class="w-9 h-9 rounded-full bg-sand border-2 border-ivory bg-cover" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&h=100&fit=crop')"></div>
-            <div class="w-9 h-9 rounded-full bg-sand border-2 border-ivory bg-cover" style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop')"></div>
-            <div class="w-9 h-9 rounded-full bg-terra flex items-center justify-center text-ivory text-[.65rem] font-medium border-2 border-ivory">+240</div>
-          </div>
-          <div class="text-xs">
-            <div class="flex items-center gap-1 text-amber">
-              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              <span class="text-charcoal font-medium ml-1">4.9</span>
+        <div
+            class="relative w-full max-w-[90rem] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 items-center z-10 mt-12 md:mt-24">
+
+            <!-- Left Text -->
+            <div class="md:col-span-3 order-2 md:order-1 flex flex-col justify-end h-full pb-10" data-aos="fade-up"
+                data-aos-delay="300">
+                <p class="text-xs tracking-widest-xl uppercase mb-6 text-taupe flex items-center gap-4">
+                    <span class="w-8 h-[1px] bg-taupe block"></span> Est. 2019
+                </p>
+                <p class="font-sans text-xs md:text-sm leading-[1.8] text-ink/80 max-w-[280px] font-light">
+                    Mendefinisikan ulang batas antara fungsi dan karya seni. Benda-benda fungsional yang dilahirkan dari
+                    tanah, kayu, dan kehangatan tangan pengrajin Nusantara.
+                </p>
             </div>
-            <div class="text-warmgray mt-0.5">Dipercaya lebih dari <strong class="text-charcoal">240 rumah</strong> di Indonesia</div>
-          </div>
-        </div>
-      </div>
 
-      <!-- Right: Collage -->
-      <div class="lg:col-span-5 relative h-[500px] lg:h-[640px]" data-aos="fade-left" data-aos-duration="1200">
-
-        <!-- Main image -->
-        <div class="absolute top-0 right-0 w-[78%] h-[70%] img-frame rounded-sm shadow-xl">
-          <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e852d?w=900&q=85&fit=crop" alt="Keramik tangan premium">
-          <div class="absolute bottom-4 left-4 bg-ivory/95 backdrop-blur px-3 py-2 rounded-sm">
-            <div class="text-[.6rem] uppercase tracking-[.2em] text-warmgray">Koleksi 01</div>
-            <div class="font-serif text-sm">Seri Mentari</div>
-          </div>
-        </div>
-
-        <!-- Secondary image -->
-        <div class="absolute bottom-0 left-0 w-[55%] h-[48%] img-frame rounded-sm shadow-2xl border-4 border-ivory" data-aos="zoom-in" data-aos-delay="400">
-          <img src="https://images.unsplash.com/photo-1528741237962-bcb1a5b6fee0?w=700&q=85&fit=crop" alt="Detail kayu jati">
-        </div>
-
-        <!-- Small accent card -->
-        <div class="absolute top-1/2 left-4 bg-ivory shadow-lg px-5 py-4 rounded-sm border hairline hidden md:block" data-aos="fade-up" data-aos-delay="600">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-terra/10 flex items-center justify-center text-terra">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            </div>
-            <div>
-              <div class="text-[.6rem] uppercase tracking-[.2em] text-warmgray">Dipilih Tangan</div>
-              <div class="font-serif italic text-sm text-charcoal">Setiap produk unik</div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-
-  <!-- Marquee trust row -->
-  <div class="marquee-row mt-20 lg:mt-28 py-5 overflow-hidden">
-    <div class="flex items-center gap-12 px-6 text-warmgray text-[.72rem] uppercase tracking-[.3em] whitespace-nowrap font-medium">
-      <span>✦ 100% Handmade</span>
-      <span>✦ Pengrajin Lokal Indonesia</span>
-      <span>✦ Material Pilihan</span>
-      <span>✦ Limited Edition</span>
-      <span>✦ Kemasan Artisan</span>
-      <span>✦ Pengiriman Aman</span>
-      <span>✦ 100% Handmade</span>
-      <span>✦ Pengrajin Lokal Indonesia</span>
-      <span>✦ Material Pilihan</span>
-      <span>✦ Limited Edition</span>
-    </div>
-  </div>
-</section>
-
-<!-- ============ FEATURED PRODUCTS ============ -->
-<section id="koleksi" class="py-24 lg:py-36 bg-ivory">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-
-    <!-- Header -->
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-16 lg:mb-24">
-      <div data-aos="fade-up">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="tag-pill text-terra">Koleksi Unggulan</span>
-          <span class="text-warmgray text-xs">— Edisi Kemarau 2026</span>
-        </div>
-        <h2 class="font-serif text-charcoal text-[clamp(2.2rem,5vw,4rem)] leading-[1.05] tracking-tight">
-          Tiga karya yang kami<br>
-          <span class="italic-serif text-terra">banggakan</span> musim ini.
-        </h2>
-      </div>
-      <p class="max-w-md text-warmgray leading-relaxed" data-aos="fade-up" data-aos-delay="100">
-        Setiap bulan kami memilih beberapa karya terbaik dari tangan pengrajin partner kami. Edisi ini menampilkan kayu jati tua, keramik stoneware, dan anyaman rotan — semuanya dibuat dalam jumlah terbatas.
-      </p>
-    </div>
-
-    <!-- Bento Grid -->
-    <div class="grid lg:grid-cols-12 gap-6 lg:gap-8">
-
-      <!-- Product 1 - Large -->
-      <div class="lg:col-span-7 group hover-lift" data-aos="fade-up">
-        <article class="bg-cream rounded-sm overflow-hidden">
-          <div class="relative img-frame aspect-[5/4] lg:aspect-[5/4]">
-            <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e852d?w=1200&q=85&fit=crop" alt="Nampan Keramik Mentari">
-            <div class="absolute top-5 left-5 bg-ivory/95 backdrop-blur px-3 py-1.5 rounded-sm">
-              <span class="editorial-num text-[.9rem] text-terra">№ 01</span>
-            </div>
-            <span class="absolute top-5 right-5 bg-charcoal text-ivory px-3 py-1 text-[.65rem] uppercase tracking-[.2em] rounded-sm">Baru</span>
-          </div>
-          <div class="p-7 lg:p-9">
-            <div class="flex items-start justify-between gap-6">
-              <div>
-                <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray mb-2">Keramik · Stoneware</div>
-                <h3 class="font-serif text-2xl lg:text-3xl text-charcoal tracking-tight">Nampan Mentari</h3>
-                <p class="text-warmgray mt-2 leading-relaxed">Set nampan keramik dengan glasir ombre yang dibentuk tangan, terinspirasi warna senja di pesisir selatan.</p>
-              </div>
-              <div class="text-right shrink-0">
-                <div class="font-serif italic text-terra text-2xl">Rp 485.000</div>
-                <div class="text-[.65rem] text-warmgray uppercase tracking-wider mt-1">set · 2 pcs</div>
-              </div>
-            </div>
-            <div class="mt-7 flex items-center justify-between pt-6 border-t hairline">
-              <div class="flex items-center gap-4 text-xs text-warmgray">
-                <span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-green-600"></span> Tersisa 8</span>
-                <span>·</span>
-                <span>Produksi Jepara</span>
-              </div>
-              <a href="#pesan" class="inline-flex items-center gap-2 text-charcoal font-medium text-sm underline-link">
-                Pesan karya ini
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- Right Stack -->
-      <div class="lg:col-span-5 flex flex-col gap-6 lg:gap-8">
-
-        <!-- Product 2 -->
-        <article class="bg-cream rounded-sm overflow-hidden hover-lift group" data-aos="fade-up" data-aos-delay="150">
-          <div class="grid grid-cols-[40%_1fr] gap-0">
-            <div class="img-frame aspect-square">
-              <img src="https://images.unsplash.com/photo-1528741237962-bcb1a5b6fee0?w=600&q=85&fit=crop" alt="Papan Kayu Jati Senja">
-            </div>
-            <div class="p-5 lg:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="editorial-num text-terra text-sm">№ 02</span>
-                  <span class="text-[.6rem] uppercase tracking-[.2em] text-warmgray">Kayu Jati</span>
+            <!-- Center Centerpiece Image -->
+            <div class="md:col-span-6 order-1 md:order-2 relative" data-aos="clip-up" data-aos-duration="1800"
+                data-aos-easing="ease-out-quint">
+                <div class="w-full aspect-[3/4] md:aspect-[4/5] overflow-hidden group relative">
+                    <div
+                        class="absolute inset-0 bg-ink/10 group-hover:bg-transparent transition-colors duration-1000 z-10 pointer-events-none">
+                    </div>
+                    <img src="./assets/hero_artisan.png" alt="Arunika Craft Centerpiece"
+                        class="w-full h-full object-cover editorial-img scale-105 group-hover:scale-100 transition-transform duration-[1.5s] ease-out">
                 </div>
-                <h3 class="font-serif text-xl lg:text-[1.35rem] text-charcoal">Papan Saji Senja</h3>
-                <p class="text-warmgray text-sm mt-1.5 leading-relaxed line-clamp-3">Papan saji dari kayu jati tua, diukir halus dan difinishing dengan minyak alami. Cocok untuk keju, roti, atau tapas.</p>
-              </div>
-              <div class="mt-4 flex items-end justify-between">
-                <div>
-                  <div class="font-serif italic text-terra text-lg">Rp 325.000</div>
-                  <div class="text-[.6rem] text-warmgray uppercase tracking-wider">30 × 20 cm</div>
+            </div>
+
+            <!-- Right Text -->
+            <div class="md:col-span-3 order-3 flex flex-col justify-start h-full pt-12 md:pt-32 text-right md:text-left"
+                data-aos="fade-up" data-aos-delay="500">
+                <h2 class="font-serif text-5xl md:text-7xl lg:text-8xl text-ink leading-[0.85] tracking-tight">
+                    <span class="italic text-taupe block mb-2 -ml-4">Jiwa</span>
+                    dalam<br>Benda.
+                </h2>
+                <div class="mt-12 flex md:flex-col gap-4 justify-end md:justify-start">
+                    <a href="#koleksi"
+                        class="inline-flex items-center gap-3 text-[10px] font-semibold tracking-widest-xl uppercase group transition-colors">
+                        <span
+                            class="border-b border-ink/30 pb-1 group-hover:border-rust group-hover:text-rust transition-colors">Eksplorasi
+                            Katalog</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-500"
+                            fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1"
+                                d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                        </svg>
+                    </a>
                 </div>
-                <a href="#pesan" class="w-10 h-10 rounded-full bg-charcoal text-ivory flex items-center justify-center group-hover:bg-terra transition-colors">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Marquee Divider -->
+    <div class="w-full overflow-hidden bg-ink text-base py-4 grid-line-top grid-line-bottom">
+        <div class="marquee-content text-xs tracking-[0.3em] uppercase font-light opacity-80">
+            ARTISAN MADE &nbsp; • &nbsp; HANDCRAFTED IN INDONESIA &nbsp; • &nbsp; SUSTAINABLE MATERIALS &nbsp; • &nbsp;
+            TIMELESS DESIGN &nbsp; • &nbsp;
+            ARTISAN MADE &nbsp; • &nbsp; HANDCRAFTED IN INDONESIA &nbsp; • &nbsp; SUSTAINABLE MATERIALS &nbsp; • &nbsp;
+            TIMELESS DESIGN &nbsp; • &nbsp;
+        </div>
+    </div>
+
+    <!-- Tentang / About Section -->
+    <section id="tentang" class="py-24 md:py-40 px-6 md:px-12 lg:px-24 bg-base relative overflow-hidden">
+        <div class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+            
+            <div class="lg:col-span-5 lg:col-start-2 order-2 lg:order-1 relative z-10" data-aos="fade-up">
+                <span class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-6 block font-bold">Tentang Studio</span>
+                <h2 class="font-serif text-4xl md:text-6xl text-ink leading-[1.1] mb-8 tracking-tight">
+                    Lahir dari kerinduan akan <br class="hidden lg:block"><span class="italic text-taupe">sentuhan manusia</span> di era modern.
+                </h2>
+                <div class="w-12 h-[1px] bg-ink mb-8"></div>
+                <p class="font-sans text-sm md:text-base text-ink/80 leading-relaxed font-light mb-6 max-w-md">
+                    Arunika Craft didirikan dengan satu visi sederhana: melestarikan teknik pembuatan kerajinan kuno Nusantara dan membawanya ke dalam konteks gaya hidup kontemporer.
+                </p>
+                <p class="font-sans text-sm md:text-base text-ink/80 leading-relaxed font-light max-w-md">
+                    Kami bukan pabrik; kami adalah sekumpulan tangan-tangan terampil yang bernapas bersama tanah, kayu, dan waktu. Setiap objek adalah cerita yang diwariskan.
+                </p>
+            </div>
+
+            <div class="lg:col-span-6 lg:col-start-7 order-1 lg:order-2 relative" data-aos="fade-left">
+                <div class="w-full aspect-square lg:aspect-[4/5] overflow-hidden bg-ink/5 relative">
+                    <img src="./assets/about_studio.png" alt="Arunika Studio" class="w-full h-full object-cover editorial-img scale-105 hover:scale-100 transition-transform duration-1000">
+                </div>
+                <!-- Decorative element -->
+                <div class="hidden lg:block absolute -bottom-10 -left-10 w-48 h-48 border border-ink/10 -z-10"></div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Editorial Collection Layout -->
+    <section id="koleksi" class="w-full mx-auto pt-32 md:pt-40 pb-20 md:pb-32">
+
+        <div class="px-6 md:px-12 lg:px-24 mb-16 md:mb-32 flex flex-col md:flex-row justify-between items-start md:items-end gap-8 md:gap-12"
+            data-aos="fade-up">
+            <h2 class="font-serif text-5xl md:text-8xl lg:text-9xl text-ink leading-[0.9] tracking-tighter">
+                Koleksi <br class="hidden md:block">
+                <span class="italic text-taupe md:ml-24">Eksklusif</span>
+            </h2>
+            <div class="max-w-sm flex flex-col gap-4 md:gap-6 z-10">
+                <div class="w-12 h-[1px] bg-ink"></div>
+                <p class="font-sans text-xs md:text-sm leading-[1.8] text-ink/80 max-w-[280px] font-light">
+                    Sebuah kurasi mahakarya artisan. Setiap objek adalah hasil dari dedikasi berjam-jam, menyatukan
+                    keindahan mentah material alam dengan presisi tingkat tinggi.
+                </p>
+            </div>
+        </div>
+
+        <!-- High-End Asymmetrical Grid -->
+        <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-y-16 md:gap-y-32 gap-x-8 px-6 md:px-12 lg:px-24">
+
+            <!-- Item 1 (Keramik) -->
+            <a href="#pesan" class="group block lg:col-span-7 lg:col-start-1 relative" data-aos="fade-up">
+                <div class="w-full aspect-square md:aspect-[4/3] overflow-hidden bg-ink/5 relative">
+                    <img src="./assets/koleksi_keramik.png" alt="Vas Nusantara"
+                        class="w-full h-full object-cover editorial-img">
+                </div>
+                <div
+                    class="mt-6 md:mt-8 flex flex-col md:flex-row justify-between items-start relative z-10">
+                    <div class="mb-2 md:mb-0">
+                        <span
+                            class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-2 md:mb-3 block font-bold">01
+                            / Keramik</span>
+                        <h3 class="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-semibold">Nusantara
+                            Textured Vase</h3>
+                    </div>
+                    <span class="font-sans text-sm md:text-base tracking-widest font-bold md:mt-2 text-ink">IDR
+                        850K</span>
+                </div>
+            </a>
+
+            <!-- Item 2 (Kayu) - Offset -->
+            <a href="#pesan" class="group block lg:col-span-4 lg:col-start-9 md:mt-32 lg:mt-48 relative"
+                data-aos="fade-up" data-aos-delay="200">
+                <div class="w-full aspect-[4/5] md:aspect-[3/4] overflow-hidden bg-ink/5 relative">
+                    <img src="./assets/koleksi_kayu.png" alt="Mangkuk Kayu"
+                        class="w-full h-full object-cover editorial-img">
+                </div>
+                <div class="mt-6 md:mt-8 flex flex-col relative z-10">
+                    <span
+                        class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-2 md:mb-3 block font-bold">02
+                        / Kayu</span>
+                    <h3 class="font-serif text-3xl md:text-4xl text-ink mb-2 md:mb-4 font-semibold">Jati Artisan Bowl
+                    </h3>
+                    <span class="font-sans text-sm md:text-base tracking-widest font-bold text-ink">IDR 520K</span>
+                </div>
+            </a>
+
+            <!-- Item 3 (Tanah Liat) -->
+            <a href="#pesan" class="group block lg:col-span-5 lg:col-start-2 relative" data-aos="fade-up">
+                <div class="w-full aspect-square overflow-hidden bg-ink/5 relative">
+                    <img src="./assets/koleksi_tanah_liat.png" alt="Set Gelas"
+                        class="w-full h-full object-cover editorial-img">
+                </div>
+                <div
+                    class="mt-6 md:mt-8 flex flex-col md:flex-row justify-between items-start relative z-10">
+                    <div class="mb-2 md:mb-0">
+                        <span
+                            class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-2 md:mb-3 block font-bold">03
+                            / Tanah Liat</span>
+                        <h3 class="font-serif text-3xl md:text-4xl text-ink font-semibold">Bumi Coffee Set</h3>
+                    </div>
+                    <span class="font-sans text-sm md:text-base tracking-widest font-bold md:mt-2 text-ink">IDR
+                        480K</span>
+                </div>
+            </a>
+
+            <!-- Item 4 (Dekorasi) - Large & Offset -->
+            <a href="#pesan" class="group block lg:col-span-6 lg:col-start-7 lg:-mt-32 relative" data-aos="fade-up"
+                data-aos-delay="200">
+                <div class="w-full aspect-square md:aspect-[4/5] overflow-hidden bg-ink/5 relative">
+                    <img src="./assets/koleksi_dekorasi.png" alt="Dekorasi Artisan"
+                        class="w-full h-full object-cover editorial-img">
+                </div>
+                <div
+                    class="mt-6 md:mt-8 flex flex-col md:flex-row justify-between items-start relative z-10">
+                    <div class="mb-2 md:mb-0">
+                        <span
+                            class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-2 md:mb-3 block font-bold">04
+                            / Dekorasi Ruang</span>
+                        <h3 class="font-serif text-3xl md:text-4xl lg:text-5xl text-ink font-semibold">Rattan Woven
+                            Lounge</h3>
+                    </div>
+                    <span class="font-sans text-sm md:text-base tracking-widest font-bold md:mt-2 text-ink">IDR
+                        2.450K</span>
+                </div>
+            </a>
+
+        </div>
+    </section>
+
+    <!-- Material Spotlight Section -->
+    <section class="py-24 md:py-32 px-6 md:px-12 lg:px-24 bg-base border-t border-ink/10 relative">
+        <div class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-20 items-center">
+            <div class="order-2 lg:order-1 flex flex-col justify-center" data-aos="fade-right">
+                <span
+                    class="text-[10px] md:text-xs tracking-widest-xl uppercase text-rust mb-4 md:mb-6 block font-bold">Esensi
+                    Mentah</span>
+                <h2 class="font-serif text-5xl md:text-7xl text-ink leading-[1] mb-6 md:mb-8 tracking-tight">Kekuatan
+                    <br><span class="italic text-taupe">Material Alam</span>
+                </h2>
+                <p
+                    class="font-sans text-sm md:text-base text-ink/80 leading-[1.8] max-w-md font-medium md:font-light mb-8 md:mb-10">
+                    Kami percaya bahwa setiap material memiliki cerita. Kayu jati yang kokoh, tanah liat yang fleksibel,
+                    dan rotan yang tangguh—semuanya dipilih secara cermat dari sumber yang etis. Kami membiarkan tekstur
+                    alami mereka bersinar, tidak tertutup oleh penyelesaian kimia buatan.
+                </p>
+                <a href="#koleksi"
+                    class="inline-flex items-center gap-3 text-[10px] font-semibold tracking-widest-xl uppercase group transition-colors w-fit">
+                    <span
+                        class="border-b border-ink/30 pb-1 group-hover:border-rust group-hover:text-rust transition-colors">Telusuri
+                        Material</span>
                 </a>
-              </div>
             </div>
-          </div>
-        </article>
-
-        <!-- Product 3 -->
-        <article class="bg-cream rounded-sm overflow-hidden hover-lift group" data-aos="fade-up" data-aos-delay="300">
-          <div class="grid grid-cols-[40%_1fr] gap-0">
-            <div class="img-frame aspect-square">
-              <img src="https://images.unsplash.com/photo-1596040033229-a9028b22340f?w=600&q=85&fit=crop" alt="Tas Anyaman Rotan">
-            </div>
-            <div class="p-5 lg:p-6 flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between mb-2">
-                  <span class="editorial-num text-terra text-sm">№ 03</span>
-                  <span class="text-[.6rem] uppercase tracking-[.2em] text-warmgray">Anyaman</span>
+            <div class="order-1 lg:order-2 w-full aspect-[4/3] md:aspect-[4/5] overflow-hidden group relative"
+                data-aos="fade-left">
+                <div
+                    class="absolute inset-0 bg-ink/10 group-hover:bg-transparent transition-colors duration-1000 z-10 pointer-events-none">
                 </div>
-                <h3 class="font-serif text-xl lg:text-[1.35rem] text-charcoal">Tas Rotan Pantai</h3>
-                <p class="text-warmgray text-sm mt-1.5 leading-relaxed line-clamp-3">Anyaman rotan alam dari pengrajin Cirebon. Detail kulit sapi asli dan tali bahu yang dapat disesuaikan.</p>
-              </div>
-              <div class="mt-4 flex items-end justify-between">
-                <div>
-                  <div class="font-serif italic text-terra text-lg">Rp 565.000</div>
-                  <div class="text-[.6rem] text-warmgray uppercase tracking-wider">Limited 12 pcs</div>
+                <img src="./assets/material_raw.png" alt="Raw Materials"
+                    class="w-full h-full object-cover editorial-img scale-105 group-hover:scale-100 transition-transform duration-[1.5s] ease-out">
+            </div>
+        </div>
+    </section>
+
+    <!-- The Process / Manifesto (Dark Section) -->
+    <section class="bg-ink text-base py-40 px-6 md:px-12 lg:px-24 relative overflow-hidden">
+
+        <!-- Large background text -->
+        <h2
+            class="absolute top-10 left-10 text-[15vw] font-serif leading-none text-base opacity-5 pointer-events-none select-none tracking-tighter">
+            MANIFESTO
+        </h2>
+
+        <div class="max-w-[90rem] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-20 items-center relative z-10">
+
+            <!-- Process Text -->
+            <div class="lg:col-span-5 lg:col-start-1 relative" data-aos="fade-right">
+                <div class="flex items-center gap-4 mb-12">
+                    <span class="w-12 h-[1px] bg-rust block"></span>
+                    <p class="text-rust text-[10px] tracking-widest-xl uppercase font-semibold">Proses & Dedikasi</p>
                 </div>
-                <a href="#pesan" class="w-10 h-10 rounded-full bg-charcoal text-ivory flex items-center justify-center group-hover:bg-terra transition-colors">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-                </a>
-              </div>
+                <h2 class="font-serif text-5xl md:text-6xl lg:text-7xl leading-[1.1] mb-12 tracking-tight">
+                    Mendefinisikan <br><span class="italic text-taupe font-light">ulang</span> nilai <br>tangan manusia.
+                </h2>
+                <div class="space-y-8 font-sans text-sm md:text-base font-light text-base/70 leading-[1.8] max-w-lg">
+                    <p>
+                        Setiap lekuk, setiap pori pada material dibiarkan bernapas. Di tengah era produksi massal, kami
+                        memeluk ketidaksempurnaan sebagai tanda otentisitas dan kemewahan tertinggi.
+                    </p>
+                    <p>
+                        Material dipilih langsung dari alam dengan cara yang etis. Proses pembuatannya memakan waktu
+                        berminggu-minggu, menciptakan objek yang tidak hanya menempati ruang, tetapi memiliki jiwa untuk
+                        menghidupkannya.
+                    </p>
+                </div>
             </div>
-          </div>
-        </article>
 
-      </div>
-    </div>
+            <!-- Overlapping Editorial Images -->
+            <div class="lg:col-span-6 lg:col-start-7 relative h-[700px] w-full" data-aos="fade-left"
+                data-aos-delay="200">
+                <!-- Image 1 -->
+                <div class="absolute top-0 right-0 w-[75%] h-[65%] overflow-hidden z-10 shadow-2xl">
+                    <img src="./assets/process_1.png" alt="Proses Pembuatan"
+                        class="w-full h-full object-cover filter grayscale hover:grayscale-0 hover:scale-105 transition-all duration-1000 ease-out">
+                </div>
+                <!-- Image 2 -->
+                <div
+                    class="absolute bottom-10 left-0 w-[55%] h-[55%] overflow-hidden z-20 border-8 border-ink shadow-2xl">
+                    <img src="./assets/process_2.png" alt="Detail Keramik"
+                        class="w-full h-full object-cover filter hover:scale-105 transition-all duration-1000 ease-out">
+                </div>
+            </div>
 
-    <!-- View all -->
-    <div class="mt-14 text-center" data-aos="fade-up">
-      <a href="#pesan" class="inline-flex items-center gap-3 font-serif italic text-charcoal text-lg underline-link">
-        Lihat seluruh koleksi musim ini
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
+        </div>
+    </section>
 
-<!-- ============ BRAND STORY ============ -->
-<section id="cerita" class="py-24 lg:py-36 bg-cream relative overflow-hidden">
-
-  <!-- Decorative italic letter -->
-  <div class="absolute -top-10 -left-10 font-serif italic text-[18rem] lg:text-[28rem] leading-none text-terra/5 pointer-events-none select-none">A</div>
-
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative">
-
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 items-center">
-
-      <!-- Image column -->
-      <div class="lg:col-span-5 relative" data-aos="fade-right">
-        <div class="relative">
-          <div class="img-frame aspect-[4/5] rounded-sm">
-            <img src="https://images.unsplash.com/photo-1578798147515-314c62c2623c?w=900&q=85&fit=crop" alt="Pengrajin Arunika Craft">
-          </div>
-
-          <!-- Quote card overlay -->
-          <div class="absolute -bottom-6 -right-4 lg:-right-10 bg-ivory shadow-2xl p-6 lg:p-8 max-w-[280px] rounded-sm border hairline" data-aos="fade-up" data-aos-delay="300">
-            <div class="font-serif italic text-terra text-2xl mb-2">"</div>
-            <p class="font-serif italic text-charcoal text-base leading-snug">
-              Kami tidak terburu-buru. Waktu adalah bahan utama kami.
+    <!-- Checkout / WhatsApp (Minimalist Prompt) -->
+    <section id="pesan" class="py-40 px-6 text-center border-b border-ink/10 relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl mx-auto" data-aos="fade-up">
+            <h2 class="font-serif text-5xl md:text-7xl text-ink mb-6">Miliki Karya Ini.</h2>
+            <p class="font-sans text-sm text-ink/60 mb-16 tracking-wide leading-relaxed max-w-lg mx-auto">
+                Arunika beroperasi eksklusif secara personal. Diskusikan karya yang memikat hati Anda langsung dengan
+                artisan kami.
             </p>
-            <div class="mt-4 pt-4 border-t hairline">
-              <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray">Pendiri</div>
-              <div class="font-serif text-charcoal">Arya Wijaya</div>
+
+            <a href="https://wa.me/6281234567890" target="_blank"
+                class="group relative inline-flex items-center justify-center font-sans text-xs tracking-[0.2em] uppercase font-medium text-ink overflow-hidden pb-2">
+                <span class="relative z-10 flex items-center gap-4">
+                    Hubungi via WhatsApp
+                    <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none"
+                        stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.5"
+                            d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                    </svg>
+                </span>
+                <span
+                    class="absolute bottom-0 left-0 w-full h-[1px] bg-ink transform scale-x-100 origin-left transition-transform duration-500"></span>
+                <span
+                    class="absolute bottom-0 left-0 w-full h-[2px] bg-rust transform scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-500"></span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer Typography Centric -->
+    <footer class="pt-24 pb-8 px-6 md:px-12 bg-base">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
+            <div class="md:col-span-2">
+                <p class="font-sans text-xs tracking-[0.2em] uppercase mb-4 text-taupe">Studio</p>
+                <p class="font-serif text-2xl text-ink leading-snug">
+                    Jl. Dago Giri No. 42<br>
+                    Bandung, Indonesia 40135
+                </p>
             </div>
-          </div>
-
-          <!-- Year badge -->
-          <div class="absolute -top-5 -left-5 bg-charcoal text-ivory w-20 h-20 rounded-full flex flex-col items-center justify-center" data-aos="zoom-in">
-            <span class="text-[.55rem] uppercase tracking-[.25em] opacity-70">sejak</span>
-            <span class="font-serif text-lg">2019</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Story column -->
-      <div class="lg:col-span-7" data-aos="fade-left">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="w-8 h-[1px] bg-terra"></span>
-          <span class="text-[.7rem] uppercase tracking-[.3em] text-terra font-medium">Cerita Kami</span>
-        </div>
-
-        <h2 class="font-serif text-charcoal text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight mb-8">
-          Kami percaya bahwa <span class="italic-serif text-terra">waktu yang sabar</span> menghasilkan benda yang bermakna.
-        </h2>
-
-        <div class="space-y-5 text-warmgray leading-[1.8]">
-          <p>
-            Arunika lahir dari pertanyaan sederhana: mengapa benda sehari-hari harus terasa datar? Pada 2019, kami mulai mengunjungi bengkel-bengkel kecil di Jepara, Yogyakarta, dan Cirebon — tempat di mana pengrajin masih bekerja dengan ritme yang sama seperti kakek-nenek mereka.
-          </p>
-          <p>
-            Kami memilih setiap mitra dengan hati-hati, bukan berdasarkan skala produksi, tetapi berdasarkan ketelitian dan cinta mereka pada material. Setiap produk yang sampai ke rumah Anda telah melalui perjalanan panjang: dari tanah liat yang dipijit, kayu jati yang dipilih satu per satu, hingga rotan yang dianyam di bawah teras sore.
-          </p>
-          <p class="font-serif italic text-charcoal text-lg">
-            Benda yang dibuat dengan sabar, akan menemani Anda dengan sabar pula.
-          </p>
-        </div>
-
-        <!-- Values -->
-        <div class="mt-10 grid grid-cols-3 gap-4">
-          <div data-aos="fade-up" data-aos-delay="100">
-            <div class="font-serif italic text-terra text-3xl mb-2">17</div>
-            <div class="text-[.7rem] uppercase tracking-[.2em] text-warmgray">Pengrajin Partner</div>
-          </div>
-          <div data-aos="fade-up" data-aos-delay="200">
-            <div class="font-serif italic text-terra text-3xl mb-2">120+</div>
-            <div class="text-[.7rem] uppercase tracking-[.2em] text-warmgray">Karya Setiap Edisi</div>
-          </div>
-          <div data-aos="fade-up" data-aos-delay="300">
-            <div class="font-serif italic text-terra text-3xl mb-2">5 thn</div>
-            <div class="text-[.7rem] uppercase tracking-[.2em] text-warmgray">Perjalanan Kami</div>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ WHY CHOOSE US ============ -->
-<section id="kualitas" class="py-24 lg:py-36 bg-ivory">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-
-    <!-- Header -->
-    <div class="max-w-3xl mb-20" data-aos="fade-up">
-      <div class="flex items-center gap-3 mb-5">
-        <span class="tag-pill text-terra">Mengapa Arunika</span>
-      </div>
-      <h2 class="font-serif text-charcoal text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight">
-        Lima hal yang kami <span class="italic-serif text-terra">jaga</span> dalam setiap karya.
-      </h2>
-      <p class="mt-6 text-warmgray leading-relaxed">
-        Bukan sekadar jualan benda. Kami menjaga seluruh rantai nilai — dari bahan, proses, hingga cara karya itu sampai ke tangan Anda.
-      </p>
-    </div>
-
-    <!-- Features — staggered -->
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-14 lg:gap-y-20">
-
-      <div class="lg:col-span-2 lg:pl-16" data-aos="fade-up">
-        <div class="flex items-start gap-6">
-          <div class="feature-icon shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="editorial-num text-terra">01</span>
-              <h3 class="font-serif text-2xl text-charcoal tracking-tight">Material Pilihan</h3>
-            </div>
-            <p class="text-warmgray leading-relaxed max-w-xl">
-              Kami memilih bahan dengan ketat — kayu jati tua berusia lebih dari 20 tahun, tanah liat murni dari Kasongan, rotan alam yang dipanen di musim yang tepat. Tidak ada bahan sintetis yang tersembunyi di balik label.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div data-aos="fade-up" data-aos-delay="100">
-        <div class="flex items-start gap-6">
-          <div class="feature-icon shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="editorial-num text-terra">02</span>
-              <h3 class="font-serif text-xl text-charcoal tracking-tight">Dibuat dengan Hati</h3>
-            </div>
-            <p class="text-warmgray text-sm leading-relaxed">
-              Setiap karya dibentuk oleh satu pengrajin dari awal hingga akhir — bukan dipecah ke rantai perakitan.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div data-aos="fade-up" data-aos-delay="150">
-        <div class="flex items-start gap-6">
-          <div class="feature-icon shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="editorial-num text-terra">03</span>
-              <h3 class="font-serif text-xl text-charcoal tracking-tight">Unik & Terbatas</h3>
-            </div>
-            <p class="text-warmgray text-sm leading-relaxed">
-              Karena handmade, tidak ada dua karya yang 100% sama. Setiap edisi diproduksi dalam jumlah kecil.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="lg:col-span-2" data-aos="fade-up" data-aos-delay="200">
-        <div class="flex items-start gap-6">
-          <div class="feature-icon shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="editorial-num text-terra">04</span>
-              <h3 class="font-serif text-2xl text-charcoal tracking-tight">Kemasan Artisan</h3>
-            </div>
-            <p class="text-warmgray leading-relaxed max-w-xl">
-              Setiap pesanan dibungkus dengan kertas daur ulang, diikat tali rami, dan disertai kartu tulisan tangan dari pengrajin. Kemasan kami dirancang agar bisa dipakai kembali — sebagai kotak penyimpanan, wadah hadiah, atau bagian dari rumah Anda.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div data-aos="fade-up" data-aos-delay="250">
-        <div class="flex items-start gap-6">
-          <div class="feature-icon shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-          </div>
-          <div>
-            <div class="flex items-center gap-3 mb-3">
-              <span class="editorial-num text-terra">05</span>
-              <h3 class="font-serif text-xl text-charcoal tracking-tight">Garansi Keaslian</h3>
-            </div>
-            <p class="text-warmgray text-sm leading-relaxed">
-              Setiap karya dilengkapi sertifikat keaslian dan kartu cerita pengrajinnya.
-            </p>
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ GALLERY ============ -->
-<section id="galeri" class="py-24 lg:py-36 bg-charcoal text-ivory relative overflow-hidden">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-
-    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-14 lg:mb-20">
-      <div data-aos="fade-up">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="tag-pill text-terra border-terra">Dari Bengkel Kami</span>
-        </div>
-        <h2 class="font-serif text-ivory text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight">
-          Sekilas dari <span class="italic-serif text-terra">ruang kerja</span>.
-        </h2>
-      </div>
-      <p class="max-w-md text-warmgray leading-relaxed" data-aos="fade-up" data-aos-delay="100">
-        Foto-foto tanpa filter dari bengkel mitra kami — tanah liat yang dipijit, kayu yang diukir, rotan yang dianyam. Semua ini adalah bagian yang jarang terlihat.
-      </p>
-    </div>
-
-    <!-- Masonry Grid -->
-    <div class="gallery-grid">
-
-      <div class="col-span-2 row-span-4 img-frame rounded-sm" data-aos="zoom-in">
-        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe257?w=800&q=85&fit=crop" alt="Lilin artisan">
-      </div>
-
-      <div class="col-span-2 row-span-3 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="100">
-        <img src="https://images.unsplash.com/photo-1578798147515-314c62c2623c?w=800&q=85&fit=crop" alt="Proses pembuatan keramik">
-      </div>
-
-      <div class="col-span-2 row-span-2 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="150">
-        <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e852d?w=800&q=85&fit=crop" alt="Detail keramik">
-      </div>
-
-      <div class="col-span-2 row-span-3 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="200">
-        <img src="https://images.unsplash.com/photo-1578932672799-434569ccab8e?w=800&q=85&fit=crop" alt="Tangan pengrajin">
-      </div>
-
-      <div class="col-span-2 row-span-2 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="250">
-        <img src="https://images.unsplash.com/photo-1528741237962-bcb1a5b6fee0?w=800&q=85&fit=crop" alt="Kayu jati">
-      </div>
-
-      <div class="col-span-2 row-span-3 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="300">
-        <img src="https://images.unsplash.com/photo-1596040033229-a9028b22340f?w=800&q=85&fit=crop" alt="Anyaman rotan">
-      </div>
-
-      <div class="col-span-2 row-span-2 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="350">
-        <img src="https://images.unsplash.com/photo-1542601906996-b794dc26c2a8?w=800&q=85&fit=crop" alt="Detail jahitan">
-      </div>
-
-      <div class="col-span-2 row-span-2 img-frame rounded-sm" data-aos="zoom-in" data-aos-delay="400">
-        <img src="https://images.unsplash.com/photo-1602874801007-aa71f5ca0f04?w=800&q=85&fit=crop" alt="Tekstil tenun">
-      </div>
-
-    </div>
-
-  </div>
-</section>
-
-<!-- ============ WHATSAPP CTA ============ -->
-<section id="pesan" class="py-24 lg:py-36 bg-sand relative overflow-hidden grain">
-
-  <!-- Decorative corner quotes -->
-  <div class="absolute top-10 left-10 font-serif italic text-[10rem] leading-none text-terra/10 pointer-events-none select-none">"</div>
-  <div class="absolute bottom-10 right-10 font-serif italic text-[10rem] leading-none text-terra/10 pointer-events-none select-none rotate-180">"</div>
-
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative">
-
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-
-      <div class="lg:col-span-7" data-aos="fade-right">
-        <div class="flex items-center gap-3 mb-5">
-          <span class="tag-pill bg-terra text-ivory border-terra">Pemesanan Langsung</span>
-        </div>
-
-        <h2 class="font-serif text-charcoal text-[clamp(2.2rem,5vw,4.25rem)] leading-[1.05] tracking-tight mb-8">
-          Memesan di Arunika terasa seperti <span class="italic-serif text-terra">mengobrol dengan teman</span> — bukan mengisi formulir.
-        </h2>
-
-        <p class="text-warmgray text-lg leading-relaxed mb-10 max-w-xl">
-          Kami memilih WhatsApp karena kami ingin menjawab pertanyaan Anda secara langsung — tentang ukuran, bahan, atau bahkan cerita di balik sebuah karya. Setiap pesanan diproses oleh manusia, bukan sistem.
-        </p>
-
-        <a href="https://wa.me/6281234567890?text=Halo%20Arunika%20Craft%2C%20saya%20tertarik%20dengan%20karya%20Anda."
-           target="_blank"
-           class="btn-primary px-8 py-5 rounded-full inline-flex items-center gap-3 text-base font-medium shadow-xl hover:shadow-2xl">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-          </svg>
-          Pesan melalui WhatsApp
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-        </a>
-
-        <!-- Info pills -->
-        <div class="mt-10 flex flex-wrap gap-3">
-          <span class="text-xs text-warmgray bg-ivory/60 backdrop-blur px-4 py-2 rounded-full">⚡ Balasan &lt; 15 menit</span>
-          <span class="text-xs text-warmgray bg-ivory/60 backdrop-blur px-4 py-2 rounded-full">🚚 Pengiriman aman ke seluruh Indonesia</span>
-          <span class="text-xs text-warmgray bg-ivory/60 backdrop-blur px-4 py-2 rounded-full">💳 Transfer / QRIS</span>
-        </div>
-      </div>
-
-      <!-- Order preview card -->
-      <div class="lg:col-span-5" data-aos="fade-left">
-        <div class="bg-ivory rounded-sm shadow-2xl p-7 lg:p-9 border hairline">
-
-          <div class="flex items-center justify-between pb-5 border-b hairline">
-            <div class="flex items-center gap-2">
-              <div class="w-2 h-2 rounded-full bg-green-600"></div>
-              <span class="text-[.7rem] uppercase tracking-[.25em] text-warmgray">Sedang online</span>
-            </div>
-            <span class="text-[.7rem] text-warmgray">08.00 — 21.00 WIB</span>
-          </div>
-
-          <div class="py-6 space-y-4">
-
-            <!-- Chat bubble 1 -->
-            <div class="flex gap-3">
-              <div class="w-8 h-8 rounded-full bg-sand shrink-0 flex items-center justify-center text-xs">A</div>
-              <div class="bg-cream rounded-lg rounded-tl-none p-4 max-w-[85%]">
-                <p class="text-sm text-charcoal leading-relaxed">Halo, saya tertarik dengan Nampan Mentari. Apakah masih tersedia?</p>
-                <span class="text-[.6rem] text-warmgray mt-1 block">14:22</span>
-              </div>
-            </div>
-
-            <!-- Chat bubble 2 -->
-            <div class="flex gap-3 justify-end">
-              <div class="bg-terra text-ivory rounded-lg rounded-tr-none p-4 max-w-[85%]">
-                <p class="text-sm leading-relaxed">Halo, terima kasih sudah menghubungi 🌿 Ya, masih tersedia 8 set. Boleh saya kirim detail ukuran & foto detail glasirnya?</p>
-                <span class="text-[.6rem] opacity-70 mt-1 block">14:23</span>
-              </div>
-            </div>
-
-            <!-- Chat bubble 3 -->
-            <div class="flex gap-3">
-              <div class="w-8 h-8 rounded-full bg-sand shrink-0 flex items-center justify-center text-xs">A</div>
-              <div class="bg-cream rounded-lg rounded-tl-none p-4 max-w-[85%]">
-                <p class="text-sm text-charcoal leading-relaxed">Boleh, sekalian tanya kemasan hadiah ya 🙏</p>
-                <span class="text-[.6rem] text-warmgray mt-1 block">14:24</span>
-              </div>
-            </div>
-
-          </div>
-
-          <div class="pt-5 border-t hairline">
-            <div class="text-[.7rem] uppercase tracking-[.25em] text-warmgray mb-3">Proses Pemesanan</div>
-            <ol class="space-y-2.5 text-sm text-charcoal">
-              <li class="flex gap-3">
-                <span class="editorial-num text-terra text-sm shrink-0">i.</span>
-                <span>Kirim nama karya yang Anda minati</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="editorial-num text-terra text-sm shrink-0">ii.</span>
-                <span>Kami kirim detail & konfirmasi stok</span>
-              </li>
-              <li class="flex gap-3">
-                <span class="editorial-num text-terra text-sm shrink-0">iii.</span>
-                <span>Pembayaran & pengiriman dalam 2–4 hari</span>
-              </li>
-            </ol>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<!-- ============ TESTIMONIALS ============ -->
-<section id="testimoni" class="py-24 lg:py-36 bg-ivory">
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12">
-
-    <div class="mb-20 max-w-2xl" data-aos="fade-up">
-      <div class="flex items-center gap-3 mb-5">
-        <span class="tag-pill text-terra">Kata Mereka</span>
-      </div>
-      <h2 class="font-serif text-charcoal text-[clamp(2rem,4.5vw,3.75rem)] leading-[1.08] tracking-tight">
-        Dari ruang tamu <span class="italic-serif text-terra">ke ruang tamu</span>.
-      </h2>
-    </div>
-
-    <div class="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-
-      <!-- Featured testimonial -->
-      <div class="lg:col-span-7" data-aos="fade-right">
-        <div class="relative testi-quote pl-14 lg:pl-20">
-          <p class="font-serif text-charcoal text-[clamp(1.5rem,3vw,2.25rem)] leading-[1.3] tracking-tight">
-            Ketika kotak Arunika sampai di rumah, saya langsung tahu ini bukan sekadar barang. Ada surat tulisan tangan dari pengrajinnya. Nampan Mentari sekarang jadi pusat meja makan kami — setiap tamu menanyakan dari mana.
-          </p>
-
-          <div class="mt-10 flex items-center gap-5">
-            <div class="w-14 h-14 rounded-full bg-sand bg-cover" style="background-image:url('https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200&h=200&fit=crop')"></div>
             <div>
-              <div class="font-serif text-charcoal text-lg">Kirana Maharani</div>
-              <div class="text-[.7rem] uppercase tracking-[.25em] text-warmgray">Arsitek · Jakarta Selatan</div>
+                <p class="font-sans text-xs tracking-[0.2em] uppercase mb-4 text-taupe">Navigasi</p>
+                <ul class="space-y-2 font-sans text-sm text-ink/80">
+                    <li><a href="#koleksi" class="hover:text-rust transition-colors">Koleksi</a></li>
+                    <li><a href="#" class="hover:text-rust transition-colors">Manifesto</a></li>
+                    <li><a href="#pesan" class="hover:text-rust transition-colors">Pemesanan</a></li>
+                </ul>
             </div>
-            <div class="ml-auto text-amber text-sm">★★★★★</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Secondary testimonials -->
-      <div class="lg:col-span-5 space-y-6">
-
-        <div class="bg-cream p-7 rounded-sm border hairline" data-aos="fade-up" data-aos-delay="100">
-          <div class="flex items-center gap-1 text-amber mb-3">★★★★★</div>
-          <p class="text-charcoal leading-relaxed">
-            "Papan Saji Senja benar-benar seindah fotonya — bahkan lebih hangat saat dipegang. Saya sudah memesan yang kedua untuk hadiah pernikahan teman."
-          </p>
-          <div class="mt-5 pt-5 border-t hairline flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-sand bg-cover" style="background-image:url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200&h=200&fit=crop')"></div>
             <div>
-              <div class="font-serif text-charcoal">Devi Hartono</div>
-              <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray">Bandung</div>
+                <p class="font-sans text-xs tracking-[0.2em] uppercase mb-4 text-taupe">Sosial</p>
+                <ul class="space-y-2 font-sans text-sm text-ink/80">
+                    <li><a href="#" class="hover:text-rust transition-colors">Instagram</a></li>
+                    <li><a href="#" class="hover:text-rust transition-colors">Pinterest</a></li>
+                    <li><a href="#" class="hover:text-rust transition-colors">Journal</a></li>
+                </ul>
             </div>
-          </div>
         </div>
 
-        <div class="bg-cream p-7 rounded-sm border hairline" data-aos="fade-up" data-aos-delay="200">
-          <div class="flex items-center gap-1 text-amber mb-3">★★★★★</div>
-          <p class="text-charcoal leading-relaxed">
-            "Tas Rotan Pantai ini lebih dari aksesori — rasanya seperti membawa sepotong Cirebon ke kantor. Kualitas anyamannya luar biasa."
-          </p>
-          <div class="mt-5 pt-5 border-t hairline flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-sand bg-cover" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop')"></div>
-            <div>
-              <div class="font-serif text-charcoal">Ayu Pertiwi</div>
-              <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray">Yogyakarta</div>
+        <!-- Giant Footer Logo -->
+        <div class="border-t border-ink/20 pt-8 flex flex-col items-center overflow-hidden">
+            <h1 class="font-serif text-[18vw] leading-[0.8] text-ink uppercase tracking-tightest select-none">
+                ARUNIKA
+            </h1>
+            <div
+                class="w-full flex justify-between items-center mt-6 text-[10px] uppercase tracking-[0.2em] text-taupe">
+                <span>&copy; 2026 Arunika</span>
+                <span>Crafted by Hand</span>
             </div>
-          </div>
         </div>
+    </footer>
 
-      </div>
-    </div>
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize AOS animations
+        AOS.init({
+            once: true,
+            offset: 100,
+            duration: 1000,
+            easing: 'ease-out-cubic',
+        });
 
-    <!-- Press / as seen on -->
-    <div class="mt-20 pt-12 border-t hairline">
-      <div class="text-center mb-8">
-        <span class="text-[.7rem] uppercase tracking-[.3em] text-warmgray">Diliput oleh</span>
-      </div>
-      <div class="flex flex-wrap justify-center items-center gap-x-12 gap-y-6 text-warmgray font-serif italic text-xl lg:text-2xl">
-        <span data-aos="fade-up">Kinanti Living</span>
-        <span class="text-faded">·</span>
-        <span data-aos="fade-up" data-aos-delay="100">Ruang & Rumah</span>
-        <span class="text-faded">·</span>
-        <span data-aos="fade-up" data-aos-delay="200">Made in Indonesia</span>
-        <span class="text-faded">·</span>
-        <span data-aos="fade-up" data-aos-delay="300">The Artisan Journal</span>
-      </div>
-    </div>
+        // Mobile Menu Logic
+        const menuBtn = document.getElementById('menu-btn');
+        const closeBtn = document.getElementById('close-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuBackdrop = document.getElementById('menu-backdrop');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const navbar = document.getElementById('navbar');
+        const hamburgerLines = document.querySelectorAll('.hamburger-line');
 
-  </div>
-</section>
+        // Scroll Logic for Navbar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.remove('mix-blend-difference', 'text-base', 'py-6', 'pointer-events-none');
+                navbar.classList.add('bg-base/95', 'backdrop-blur-md', 'text-ink', 'py-4', 'shadow-sm', 'pointer-events-auto');
+                hamburgerLines.forEach(line => {
+                    line.classList.remove('bg-base');
+                    line.classList.add('bg-ink');
+                });
+            } else {
+                navbar.classList.add('mix-blend-difference', 'text-base', 'py-6', 'pointer-events-none');
+                navbar.classList.remove('bg-base/95', 'backdrop-blur-md', 'text-ink', 'py-4', 'shadow-sm', 'pointer-events-auto');
+                hamburgerLines.forEach(line => {
+                    line.classList.add('bg-base');
+                    line.classList.remove('bg-ink');
+                });
+            }
+        });
 
-<!-- ============ FOOTER ============ -->
-<footer class="bg-charcoal text-ivory pt-20 pb-8 relative overflow-hidden">
+        if(menuBtn && closeBtn && mobileMenu && menuBackdrop) {
+            menuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+                menuBackdrop.classList.remove('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = 'hidden'; // Prevent background scrolling
+            });
 
-  <!-- Decorative mark -->
-  <div class="absolute -bottom-20 right-0 font-serif italic text-[20rem] leading-none text-ivory/5 pointer-events-none select-none">A</div>
+            const closeMenu = () => {
+                mobileMenu.classList.add('translate-x-full');
+                menuBackdrop.classList.add('opacity-0', 'pointer-events-none');
+                document.body.style.overflow = ''; // Restore scrolling
+            };
 
-  <div class="max-w-[1400px] mx-auto px-6 lg:px-12 relative">
+            closeBtn.addEventListener('click', closeMenu);
+            menuBackdrop.addEventListener('click', closeMenu);
 
-    <!-- Top: newsletter + brand -->
-    <div class="grid lg:grid-cols-12 gap-12 lg:gap-20 pb-16 border-b border-ivory/15">
-
-      <div class="lg:col-span-5">
-        <div class="flex items-center gap-3 mb-6">
-          <div class="w-10 h-10 rounded-full bg-ivory flex items-center justify-center text-charcoal font-serif italic text-lg">A</div>
-          <div class="leading-tight">
-            <div class="font-serif text-xl">Arunika Craft</div>
-            <div class="text-[.6rem] uppercase tracking-[.25em] text-warmgray">Karya tangan pilihan</div>
-          </div>
-        </div>
-        <p class="text-warmgray leading-relaxed max-w-md mb-8">
-          Sebuah kurator karya kerajinan tangan Indonesia. Kami bekerja dengan pengrajin lokal untuk menghadirkan benda yang dibuat dengan sabar — untuk rumah yang dibuat dengan hati.
-        </p>
-
-        <div class="flex gap-3">
-          <a href="#" class="w-10 h-10 rounded-full border border-ivory/20 flex items-center justify-center hover:bg-terra hover:border-terra transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1112.324 0 6.162 6.162 0 01-12.324 0zM12 16a4 4 0 110-8 4 4 0 010 8zm4.965-10.405a1.44 1.44 0 112.881.001 1.44 1.44 0 01-2.881-.001z"/></svg>
-          </a>
-          <a href="#" class="w-10 h-10 rounded-full border border-ivory/20 flex items-center justify-center hover:bg-terra hover:border-terra transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121l-6.869 4.326-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.941z"/></svg>
-          </a>
-          <a href="#" class="w-10 h-10 rounded-full border border-ivory/20 flex items-center justify-center hover:bg-terra hover:border-terra transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005.8 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.84-.1z"/></svg>
-          </a>
-          <a href="https://wa.me/6281234567890" class="w-10 h-10 rounded-full border border-ivory/20 flex items-center justify-center hover:bg-terra hover:border-terra transition-colors">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347M12.05 21.785h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884"/></svg>
-          </a>
-        </div>
-      </div>
-
-      <!-- Newsletter -->
-      <div class="lg:col-span-4">
-        <h3 class="font-serif text-2xl mb-3">Catatan dari Bengkel</h3>
-        <p class="text-warmgray text-sm leading-relaxed mb-6">
-          Satu email setiap bulan. Cerita pengrajin, edisi baru, dan undangan terbatas — tanpa spam, tanpa promosi berlebihan.
-        </p>
-        <form class="flex gap-0 border-b border-ivory/30 pb-2">
-          <input type="email" placeholder="alamat.email@anda.com" class="bg-transparent flex-1 py-3 text-sm placeholder:text-warmgray focus:outline-none">
-          <button type="submit" class="text-terra hover:text-ivory transition-colors">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
-          </button>
-        </form>
-        <p class="text-[.65rem] text-warmgray mt-3">Dengan berlangganan, Anda menyetujui kebijakan privasi kami.</p>
-      </div>
-
-      <!-- Contact -->
-      <div class="lg:col-span-3">
-        <h3 class="font-serif text-2xl mb-5">Sapa Kami</h3>
-        <ul class="space-y-3 text-sm">
-          <li>
-            <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray mb-1">WhatsApp</div>
-            <a href="https://wa.me/6281234567890" class="underline-link">+62 812 3456 7890</a>
-          </li>
-          <li>
-            <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray mb-1">Email</div>
-            <a href="mailto:halo@arunikacraft.id" class="underline-link">halo@arunikacraft.id</a>
-          </li>
-          <li>
-            <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray mb-1">Studio</div>
-            <span>Jl. Tirta No. 17<br>Yogyakarta 55281</span>
-          </li>
-          <li>
-            <div class="text-[.65rem] uppercase tracking-[.25em] text-warmgray mb-1">Jam Layanan</div>
-            <span>Setiap hari · 08.00 — 21.00 WIB</span>
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Links row -->
-    <div class="py-10 grid md:grid-cols-4 gap-8">
-      <div>
-        <div class="text-[.65rem] uppercase tracking-[.3em] text-warmgray mb-4">Jelajahi</div>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#koleksi" class="underline-link">Koleksi Terbaru</a></li>
-          <li><a href="#" class="underline-link">Edisi Terbatas</a></li>
-          <li><a href="#" class="underline-link">Hadiah & Hampers</a></li>
-          <li><a href="#" class="underline-link">Gift Card</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="text-[.65rem] uppercase tracking-[.3em] text-warmgray mb-4">Tentang</div>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#cerita" class="underline-link">Cerita Kami</a></li>
-          <li><a href="#" class="underline-link">Pengrajin Partner</a></li>
-          <li><a href="#galeri" class="underline-link">Dari Bengkel</a></li>
-          <li><a href="#" class="underline-link">Jurnal</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="text-[.65rem] uppercase tracking-[.3em] text-warmgray mb-4">Bantuan</div>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#" class="underline-link">Cara Memesan</a></li>
-          <li><a href="#" class="underline-link">Pengiriman</a></li>
-          <li><a href="#" class="underline-link">Pengembalian</a></li>
-          <li><a href="#" class="underline-link">FAQ</a></li>
-        </ul>
-      </div>
-      <div>
-        <div class="text-[.65rem] uppercase tracking-[.3em] text-warmgray mb-4">Informasi</div>
-        <ul class="space-y-2 text-sm">
-          <li><a href="#" class="underline-link">Kebijakan Privasi</a></li>
-          <li><a href="#" class="underline-link">Syarat & Ketentuan</a></li>
-          <li><a href="#" class="underline-link">Kemitraan Pengrajin</a></li>
-          <li><a href="#" class="underline-link">Karir</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Bottom bar -->
-    <div class="pt-8 border-t border-ivory/15 flex flex-col md:flex-row justify-between items-center gap-4 text-[.7rem] text-warmgray">
-      <div>© 2026 Arunika Craft · Seluruh karya adalah milik pengrajinnya.</div>
-      <div class="flex items-center gap-5">
-        <span>Dibuat dengan sabar di Indonesia</span>
-        <span class="w-1 h-1 rounded-full bg-terra"></span>
-        <span class="italic-serif text-ivory">Edisi VII</span>
-      </div>
-    </div>
-
-  </div>
-</footer>
-
-<!-- ============ SCRIPTS ============ -->
-<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 900,
-    easing: 'ease-out-cubic',
-    once: true,
-    offset: 80,
-    delay: 0
-  });
-
-  // Mobile menu toggle
-  const menuToggle = document.getElementById('menuToggle');
-  const body = document.body;
-  menuToggle.addEventListener('click', () => {
-    body.classList.toggle('nav-open');
-  });
-
-  // Close mobile menu on link click
-  document.querySelectorAll('#mobileMenu a').forEach(link => {
-    link.addEventListener('click', () => body.classList.remove('nav-open'));
-  });
-
-  // Subtle nav shadow on scroll
-  const nav = document.querySelector('nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 20) {
-      nav.style.boxShadow = '0 4px 20px -10px rgba(92,64,51,.15)';
-    } else {
-      nav.style.boxShadow = 'none';
-    }
-  });
-</script>
-
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', closeMenu);
+            });
+        }
+    </script>
 </body>
+
 </html>
